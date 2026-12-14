@@ -24,8 +24,8 @@ Este repositório apresenta um fluxo completo para:
   - `main.ipynb` - pipeline principal de modelagem e avaliação
   - `test_model.ipynb` - teste de inferência dos modelos salvos
 - `requirements.txt` - dependências do projeto
-- `setup_env.bat` - cria/usa ambiente virtual e instala dependências
-- `run_notebooks.bat` - executa notebooks automaticamente
+- `setup_env.bat` / `setup_env.sh` - cria/usa ambiente virtual e instala dependências (Windows / Linux)
+- `run_notebooks.bat` / `run_notebooks.sh` - executa notebooks automaticamente (Windows / Linux)
 - `.gitignore` - arquivos e pastas ignorados pelo Git
 
 ## Tecnologias
@@ -38,6 +38,8 @@ O projeto utiliza:
 - `nbconvert` e `ipykernel` para execução de notebooks
 
 ## Como rodar
+
+### Windows
 
 1. Abra o terminal no diretório do projeto:
    ```powershell
@@ -57,6 +59,35 @@ Se preferir executar um notebook isolado:
 ```powershell
 venv\Scripts\python.exe -m nbconvert --execute --ExecutePreprocessor.timeout=600 --inplace notebooks\main.ipynb
 ```
+
+### Linux / WSL / macOS
+
+1. Abra o terminal no diretório do projeto:
+   ```bash
+   cd ~/Projetos/churn_prediction
+   ```
+2. Execute o script de configuração (usa `python3.11` se estiver instalado, senão `python3`):
+   ```bash
+   ./setup_env.sh
+   ```
+3. Execute todos os notebooks:
+   ```bash
+   ./run_notebooks.sh
+   ```
+
+Para ativar o ambiente virtual no terminal:
+
+```bash
+source venv/bin/activate
+```
+
+Se preferir executar um notebook isolado:
+
+```bash
+venv/bin/python -m nbconvert --execute --ExecutePreprocessor.timeout=600 --inplace notebooks/main.ipynb
+```
+
+> Os scripts `.bat` não funcionam no Linux/WSL; use os `.sh`. Se aparecer "Permission denied", rode `chmod +x setup_env.sh run_notebooks.sh`.
 
 ## Resultados e métricas
 
